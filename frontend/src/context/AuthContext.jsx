@@ -32,6 +32,7 @@ export function AuthProvider({ children }) {
   async function login(identifier, password) {
     const data = await apiRequest('/auth/login', {
       method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ identifier, password })
     });
     setStoredToken(data.token);
@@ -42,6 +43,7 @@ export function AuthProvider({ children }) {
   async function register(payload) {
     const data = await apiRequest('/auth/register', {
       method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
     setStoredToken(data.token);
