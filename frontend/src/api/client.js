@@ -24,7 +24,7 @@ export async function apiRequest(path, options = {}) {
 const res = await fetch(`${BASE_URL}/api${path}`, {
 
     ...options,
-    ...headers
+    headers
   });
 
   const data = await res.json().catch(() => ({}));
